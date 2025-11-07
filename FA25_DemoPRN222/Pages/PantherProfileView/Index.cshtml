@@ -1,0 +1,90 @@
+﻿@page
+@model FA25_DemoPRN222.Pages.PantherProfileView.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+
+
+    var hasPrev = Model.CurrentPage > 1;
+    // If the page model fetches exactly PageSize items per page, a full page implies there may be a next page.
+    var hasNext = Model.PantherProfile != null && Model.PantherProfile.Count == Model.PageSize;
+}
+
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].Weight)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].Characteristics)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].Warning)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].ModifiedDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].Account)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PantherProfile[0].PantherType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.PantherProfile)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Weight)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Characteristics)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Warning)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ModifiedDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Account.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PantherType.PantherTypeName)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.PantherProfileId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.PantherProfileId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.PantherProfileId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <button  >
+        <a class="page-link" href="/PantherProfileView?page=@(Model.CurrentPage - 1)">Prev</a>
+    </button>
+    <span> Page @Model.CurrentPage </span>
+
+    <button>
+        <a class="page-link" href="/PantherProfileView?page=@(Model.CurrentPage + 1)">Next</a>
+    </button>
+</div>
